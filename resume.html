@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bùi Minh Triết - Trang Web Resume Chuyên Nghiệp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+        
+        .gradient-blue {
+            background: linear-gradient(135deg, #0052CC 0%, #003d99 100%);
+        }
+        
+        .gradient-dark {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+        
+        .skill-badge {
+            background-color: #f0f0f0;
+            border-left: 4px solid #0052CC;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            background-color: #0052CC;
+            color: white;
+            transform: translateX(4px);
+        }
+        
+        .project-card {
+            border-top: 4px solid #0052CC;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 82, 204, 0.2);
+        }
+        
+        .experience-item {
+            border-left: 4px solid #0052CC;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background-color: #0052CC;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+        
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #0052CC;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #0052CC;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background-color: #0052CC;
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 2px solid #0052CC;
+        }
+        
+        .cta-button:hover {
+            background-color: #003d99;
+            border-color: #003d99;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 82, 204, 0.3);
+        }
+        
+        .cta-button-outline {
+            background-color: transparent;
+            color: #0052CC;
+            border: 2px solid #0052CC;
+        }
+        
+        .cta-button-outline:hover {
+            background-color: #0052CC;
+            color: white;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            color: #0052CC;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background-color: #0052CC;
+            color: white;
+            transform: translateY(-4px);
+        }
+        
+        .hero-accent {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: #0052CC;
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-transparent bg-clip-text gradient-blue">
+                Bùi Minh Triết
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link">Về tôi</a>
+                <a href="#experience" class="nav-link">Kinh nghiệm</a>
+                <a href="#skills" class="nav-link">Kỹ năng</a>
+                <a href="#projects" class="nav-link">Dự án</a>
+                <a href="#contact" class="nav-link">Liên hệ</a>
+            </div>
+            <a href="#contact" class="cta-button text-sm">Liên hệ ngay</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative overflow-hidden py-20 md:py-32 gradient-blue text-white">
+        <div class="hero-accent" style="top: -100px; right: -100px;"></div>
+        <div class="hero-accent" style="bottom: -50px; left: -50px;"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-900 mb-6 leading-tight">
+                        Bùi Minh Triết
+                    </h1>
+                    <p class="text-2xl md:text-3xl font-bold mb-4 opacity-90">
+                        Full Stack Developer
+                    </p>
+                    <p class="text-lg md:text-xl mb-8 opacity-90 leading-relaxed">
+                        Lập trình viên đầy đam mê với kinh nghiệm phát triển các ứng dụng web hiện đại. Tốt nghiệp từ Đại học Quốc gia Hồ Chí Minh - Trường Đại học Công nghệ Thông tin.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#projects" class="cta-button bg-white text-blue-600 hover:bg-gray-100">Xem dự án</a>
+                        <a href="#contact" class="cta-button-outline">Liên hệ tôi</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <img src="profile.jpg" alt="Bùi Minh Triết" class="profile-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 md:py-32 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="section-title">Kinh nghiệm làm việc</h2>
+            
+            <div class="space-y-8">
+                <div class="experience-item bg-white p-8 rounded-lg shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Senior Developer</h3>
+                            <p class="text-lg text-blue-600 font-semibold">Tech Company ABC</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded">2022 - Hiện tại</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Dẫn dắt các dự án phát triển web quy mô lớn, quản lý đội ngũ 5 lập trình viên và tối ưu hóa hiệu suất ứng dụng tăng 40%.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge text-sm">React</span>
+                        <span class="skill-badge text-sm">Node.js</span>
+                        <span class="skill-badge text-sm">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="experience-item bg-white p-8 rounded-lg shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Full Stack Developer</h3>
+                            <p class="text-lg text-blue-600 font-semibold">Startup XYZ</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded">2020 - 2022</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Phát triển các tính năng chính của ứng dụng mobile, cải thiện tốc độ tải trang từ 8s xuống còn 2s, tăng người dùng hoạt động 60%.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge text-sm">React Native</span>
+                        <span class="skill-badge text-sm">Firebase</span>
+                        <span class="skill-badge text-sm">REST API</span>
+                    </div>
+                </div>
+
+                <div class="experience-item bg-white p-8 rounded-lg shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Junior Developer</h3>
+                            <p class="text-lg text-blue-600 font-semibold">Digital Agency</p>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded">2019 - 2020</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Xây dựng các trang web tĩnh và động cho khách hàng, hỗ trợ bảo trì và cập nhật hệ thống, đạt 95% độ hài lòng khách hàng.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge text-sm">HTML/CSS</span>
+                        <span class="skill-badge text-sm">JavaScript</span>
+                        <span class="skill-badge text-sm">WordPress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-20 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="section-title">Học vấn</h2>
+            
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-8 rounded-lg border-l-4 border-blue-600">
+                <div class="flex items-start gap-6">
+                    <div class="text-4xl text-blue-600">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Cử nhân Công nghệ Thông tin</h3>
+                        <p class="text-lg text-blue-600 font-semibold mb-2">Đại học Quốc gia Hồ Chí Minh - Trường Đại học Công nghệ Thông tin</p>
+                        <p class="text-gray-600">Chuyên ngành: Kỹ thuật phần mềm</p>
+                        <p class="text-gray-600">GPA: 3.6/4.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-32 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="section-title">Kỹ năng chuyên môn</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Kỹ năng Hard</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge">React & Vue.js</div>
+                        <div class="skill-badge">Node.js & Express</div>
+                        <div class="skill-badge">PostgreSQL & MongoDB</div>
+                        <div class="skill-badge">REST API & GraphQL</div>
+                        <div class="skill-badge">Docker & AWS</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Kỹ năng Soft</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge">Lãnh đạo đội nhóm</div>
+                        <div class="skill-badge">Giao tiếp hiệu quả</div>
+                        <div class="skill-badge">Giải quyết vấn đề</div>
+                        <div class="skill-badge">Quản lý dự án</div>
+                        <div class="skill-badge">Tư duy sáng tạo</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Chứng chỉ & Giải thưởng</h3>
+                    <div class="space-y-3">
+                        <div class="skill-badge">AWS Certified Developer</div>
+                        <div class="skill-badge">Google Cloud Professional</div>
+                        <div class="skill-badge">Best Developer Award 2023</div>
+                        <div class="skill-badge">Open Source Contributor</div>
+                        <div class="skill-badge">Tech Speaker</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="section-title">Dự án tiêu biểu</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="project-card bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">E-Commerce Platform</h3>
+                    <p class="text-gray-600 mb-4">Nền tảng thương mại điện tử hoàn chỉnh với tính năng thanh toán, quản lý kho hàng và thống kê doanh số. Xử lý 10,000+ giao dịch/ngày.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">React</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">Node.js</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">PostgreSQL</span>
+                    </div>
+                    <a href="#" class="text-blue-600 font-semibold hover:text-blue-800">Xem chi tiết →</a>
+                </div>
+
+                <div class="project-card bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Analytics Dashboard</h3>
+                    <p class="text-gray-600 mb-4">Bảng điều khiển phân tích dữ liệu thực tế với biểu đồ tương tác, cho phép người dùng theo dõi KPI và tạo báo cáo tùy chỉnh.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">Vue.js</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">D3.js</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">Firebase</span>
+                    </div>
+                    <a href="#" class="text-blue-600 font-semibold hover:text-blue-800">Xem chi tiết →</a>
+                </div>
+
+                <div class="project-card bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Social Networking App</h3>
+                    <p class="text-gray-600 mb-4">Ứng dụng mạng xã hội di động với tính năng chat thời gian thực, chia sẻ nội dung và hệ thống thông báo. 50,000+ người dùng hoạt động.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">React Native</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">WebSocket</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">MongoDB</span>
+                    </div>
+                    <a href="#" class="text-blue-600 font-semibold hover:text-blue-800">Xem chi tiết →</a>
+                </div>
+
+                <div class="project-card bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">AI Content Generator</h3>
+                    <p class="text-gray-600 mb-4">Công cụ tạo nội dung tự động sử dụng AI, hỗ trợ 15+ ngôn ngữ. Giúp người dùng tiết kiệm 70% thời gian viết nội dung.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">Python</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">OpenAI API</span>
+                        <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded">FastAPI</span>
+                    </div>
+                    <a href="#" class="text-blue-600 font-semibold hover:text-blue-800">Xem chi tiết →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 gradient-blue text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="section-title text-white">Liên hệ với tôi</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6">Hãy bắt đầu một cuộc trò chuyện</h3>
+                    <p class="text-lg mb-8 opacity-90">Tôi luôn sẵn sàng lắng nghe các cơ hội mới, dự án thú vị hoặc chỉ đơn giản là để trò chuyện. Hãy liên hệ với tôi qua bất kỳ cách nào dưới đây.</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-envelope text-2xl"></i>
+                            <div>
+                                <p class="text-sm opacity-75">Email</p>
+                                <a href="mailto:thiet@example.com" class="text-xl font-semibold hover:opacity-75">thiet@example.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-phone text-2xl"></i>
+                            <div>
+                                <p class="text-sm opacity-75">Điện thoại</p>
+                                <a href="tel:+84123456789" class="text-xl font-semibold hover:opacity-75">+84 (123) 456-789</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                            <div>
+                                <p class="text-sm opacity-75">Địa chỉ</p>
+                                <p class="text-xl font-semibold">Hồ Chí Minh, Việt Nam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a href="#" class="social-icon bg-white bg-opacity-20 hover:bg-white hover:text-blue-600">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon bg-white bg-opacity-20 hover:bg-white hover:text-blue-600">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-icon bg-white bg-opacity-20 hover:bg-white hover:text-blue-600">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon bg-white bg-opacity-20 hover:bg-white hover:text-blue-600">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tên của bạn</label>
+                        <input type="text" placeholder="Nhập tên của bạn" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 text-white placeholder-white placeholder-opacity-50 focus:outline-none focus:border-white focus:bg-opacity-20">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Email của bạn</label>
+                        <input type="email" placeholder="Nhập email của bạn" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 text-white placeholder-white placeholder-opacity-50 focus:outline-none focus:border-white focus:bg-opacity-20">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tin nhắn</label>
+                        <textarea placeholder="Viết tin nhắn của bạn..." rows="5" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-10 border border-white border-opacity-30 text-white placeholder-white placeholder-opacity-50 focus:outline-none focus:border-white focus:bg-opacity-20"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-blue-600 font-bold py-3 rounded-lg hover:bg-gray-100 transition-all">Gửi tin nhắn</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Về Bùi Minh Triết</h4>
+                    <p class="text-gray-400">Một lập trình viên đam mê xây dựng các ứng dụng web hiện đại và giải quyết các vấn đề phức tạp thông qua công nghệ. Tốt nghiệp từ Đại học Quốc gia Hồ Chí Minh.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition">Về tôi</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">Dự án</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Theo dõi tôi</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Bùi Minh Triết - Trang Web Resume Chuyên Nghiệp. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
